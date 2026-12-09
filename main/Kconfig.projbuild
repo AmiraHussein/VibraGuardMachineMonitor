@@ -1,0 +1,86 @@
+menu "VibraGuard Machine Monitor"
+config VG_ACCEL_PERIOD_MS
+    int "Accelerometer sample period (ms)"
+    range 5 20
+    default 5
+    help
+        Fixed sampling period.
+config VG_WINDOW_SAMPLES
+    int "Samples per vibration window"
+    range 32 512
+    default 128
+    help
+        Samples per RMS and peak result.
+config VG_TEMP_PERIOD_MS
+    int "Temperature period (ms)"
+    range 250 10000
+    default 1000
+    help
+        BME280 measurement period.
+config VG_SAMPLE_QUEUE_LEN
+    int "Sample queue length"
+    range 32 512
+    default 256
+    help
+        By-value sample queue capacity.
+config VG_TEMP_HIGH_C
+    int "High temperature threshold (C)"
+    range 20 100
+    default 45
+    help
+        Demonstration temperature threshold.
+config VG_TEMP_HYST_C
+    int "Temperature hysteresis (C)"
+    range 2 20
+    default 2
+    help
+        Hysteresis below threshold.
+config VG_VIBRATION_RMS_THRESHOLD_MG
+    int "Vibration RMS threshold (mg)"
+    range 10 2000
+    default 200
+    help
+        Gravity-removed RMS threshold.
+config VG_VIBRATION_HYST_MG
+    int "Vibration hysteresis (mg)"
+    range 5 500
+    default 50
+    help
+        RMS hysteresis.
+config VG_I2C_LOCK_TIMEOUT_MS
+    int "I2C mutex timeout (ms)"
+    range 1 20
+    default 2
+    help
+        Bounded wait for shared bus.
+config VG_I2C_TRANSFER_TIMEOUT_MS
+    int "I2C transaction timeout (ms)"
+    range 1 20
+    default 3
+    help
+        Driver transfer timeout in milliseconds. Keep bounded for the 5 ms sampler.
+config VG_SENSOR_READY_TIMEOUT_MS
+    int "Sensor readiness timeout (ms)"
+    range 1000 30000
+    default 5000
+    help
+        Finite readiness gate timeout.
+config VG_DIAGNOSTICS_PERIOD_MS
+    int "Diagnostics period (ms)"
+    range 1000 60000
+    default 10000
+    help
+        Low-priority diagnostics interval.
+config VG_ACCEL_STRESS_ENABLE
+    bool "Inject deadline stress"
+    default n
+    help
+        Separate deliberate deadline fault experiment.
+config VG_ACCEL_STRESS_DELAY_US
+    int "Injected delay (us)"
+    range 1000 100000
+    default 6000
+    depends on VG_ACCEL_STRESS_ENABLE
+    help
+        Delay used by stress fault.
+endmenu
