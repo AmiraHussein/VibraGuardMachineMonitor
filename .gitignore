@@ -1,0 +1,8 @@
+# Generated ESP-IDF files
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+_inspect/
+_patch.tmp
+docs.zip
